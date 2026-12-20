@@ -62,6 +62,9 @@ def hmns_quadrature_raw(n_samples: int, fs: float, f0_hz: float, gamma0_hz: floa
 def run_real_gwosc_scan() -> None:
     h1_files = sorted(glob.glob(os.path.join(CACHE_DIR, "H-H1_GWOSC_O2_4KHZ_R1-*-4096.hdf5")))
     l1_files = sorted(glob.glob(os.path.join(CACHE_DIR, "L-L1_GWOSC_O2_4KHZ_R1-*-4096.hdf5")))
+    if not h1_files or not l1_files:
+        print('[SKIP] GWOSC HDF5 cache not found; skipping O2 scan in CI.')
+        return
     pairs = list(zip(h1_files, l1_files)) * 3
     kappa_grid = np.linspace(0.0, 0.030, 31)
     f0_hz, gamma0_hz, n_2s = 1650.0, 35.0, int(4096 * 2.0)

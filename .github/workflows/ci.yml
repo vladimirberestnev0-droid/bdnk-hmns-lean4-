@@ -1,0 +1,71 @@
+name: RelativisticVortexGW CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lean4-verification:
+    name: Lean 4 Build & Axiom Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check for forbidden sorry / admit / custom axioms
+        run: |
+          if grep -rnE '\b(sorry|admit)\b' RelativisticVortexGW/; then
+            echo "ERROR: Found sorry or admit in Lean sources!"
+            exit 1
+          fi
+          if grep -rnE '^\s*axiom\b' RelativisticVortexGW/; then
+            echo "ERROR: Found custom axiom declaration in Lean sources!"
+            exit 1
+          fi
+
+      - name: Build Lean 4 project & Mathlib cache
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: ""
+
+      - name: Run full axiom audit (Audit.lean)
+        run: |
+          lake env lean RelativisticVortexGW/Audit.lean | tee audit_output.txt
+          if grep -vE '^(info:.*depends on axioms: \[propext, Classical\.choice, Quot\.sound\]|)$' audit_output.txt; then
+            echo "ERROR: Unexpected axiom or compiler warning in Audit.lean!"
+            exit 1
+          fi
+
+  python-pipelines:
+    name: Python Numerical & Figure Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run HMNS Kubo spectrum simulation (Layer 1 -> Layer 2)
+        run: |
+          python bns_postmerger_sim/hmns_spectrum_sim.py
+          test -f figures/fig1_hmns_spectrum_kubo.png
+
+      - name: Run Einstein Telescope coherent stacking benchmark (Layer 3)
+        run: |
+          python gw_coherent_pipeline/coherent_stacking_et.py
+          test -f figures/fig2_et_coherent_stacking.png
+
+      - name: Verify GWOSC O2 pipeline syntax & fallback
+        run: |
+          python gw_coherent_pipeline/gwosc_bayesian_kappa.py

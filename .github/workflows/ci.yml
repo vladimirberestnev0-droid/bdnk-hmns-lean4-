@@ -14,15 +14,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check for custom axiom declarations
+      - name: Install elan & Lean toolchain
         run: |
-          if grep -rnE '^\s*axiom\b' RelativisticVortexGW/; then
-            echo "ERROR: Found custom axiom declaration in Lean sources!"
-            exit 1
-          fi
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install $(cat lean-toolchain)
+          lean --version
 
-      - name: Build Lean 4 project & Mathlib cache
-        uses: leanprover/lean-action@v1
+      - name: Fetch Mathlib cache & Build Lean 4 project
+        run: |
+          lake exe cache get || true
+          lake build
 
       - name: Run full axiom audit (Audit.lean)
         run: |
@@ -44,7 +47,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install dependencies
         run: |

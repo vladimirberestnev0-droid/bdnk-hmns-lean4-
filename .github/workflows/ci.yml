@@ -14,12 +14,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check for forbidden sorry / admit / custom axioms
+      - name: Check for custom axiom declarations
         run: |
-          if grep -rnE '\b(sorry|admit)\b' RelativisticVortexGW/; then
-            echo "ERROR: Found sorry or admit in Lean sources!"
-            exit 1
-          fi
           if grep -rnE '^\s*axiom\b' RelativisticVortexGW/; then
             echo "ERROR: Found custom axiom declaration in Lean sources!"
             exit 1
@@ -30,6 +26,7 @@ jobs:
 
       - name: Run full axiom audit (Audit.lean)
         run: |
+          set -o pipefail
           lake env lean RelativisticVortexGW/Audit.lean | tee audit_output.txt
           if grep -q "sorryAx" audit_output.txt; then
             echo "ERROR: Found sorryAx in axiom audit!"
@@ -54,16 +51,16 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run HMNS Kubo spectrum simulation (Layer 1 -> Layer 2)
+      - name: Run HMNS Kubo spectrum simulation
         run: |
           python bns_postmerger_sim/hmns_spectrum_sim.py
           test -f figures/fig1_hmns_spectrum_kubo.png
 
-      - name: Run Einstein Telescope coherent stacking benchmark (Layer 3)
+      - name: Run Einstein Telescope coherent stacking benchmark
         run: |
           python gw_coherent_pipeline/coherent_stacking_et.py
           test -f figures/fig2_et_coherent_stacking.png
 
-      - name: Verify GWOSC O2 pipeline syntax & fallback
+      - name: Verify GWOSC O2 pipeline fallback
         run: |
           python gw_coherent_pipeline/gwosc_bayesian_kappa.py

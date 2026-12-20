@@ -99,3 +99,21 @@ py bns_postmerger_sim\hmns_spectrum_sim.py
 py gw_coherent_pipeline\coherent_stacking_et.py
 py gw_coherent_pipeline\gwosc_bayesian_kappa.py
 ```
+
+---
+
+## Основные результаты и графики
+
+### 1. Ядро памяти Кубо и сдвиг спектра HMNS (Layer 1 → Layer 2)
+![Two-Scale Kubo Memory Kernel and HMNS Spectrum](figures/fig1_hmns_spectrum_kubo.png)
+* **(a)** Сравнение точного двухмасштабного ядра памяти Кубо $\mathrm{Re}\,G(\omega)/\eta_0$ с квадратичной верхней огибающей $1 + \kappa_{\mathrm{eff}}\omega^2$ ($\kappa_{\mathrm{eff}} = \tau_1(\tau_2 - \tau_1)$).
+* **(b)** Сдвиг пиковой частоты квадрупольного излучения HMNS вниз ($2794\ \text{Гц} \to 2707\ \text{Гц}$) и уширение лоренцевского пика при сохранении наблюдаемого инварианта УрС $\omega_{\mathrm{HMNS}}^2 + (\Delta\omega_{\mathrm{FWHM}}/2)^2 = \omega_0^2$.
+
+### 2. Когерентный стекинг и порог обнаружения для Einstein Telescope (Layer 3)
+![Einstein Telescope Coherent Stacking](figures/fig2_et_coherent_stacking.png)
+* Рост совместного логарифма фактора Байеса $\ln B_{\mathrm{joint}}(N)$ при гильбертовом выравнивании фаз ($N_{\min} = 72$ для порога $\ln B = 5.0$) и дефазировке при гауссовском джиттере $\sigma_\varphi = 0.3\ \text{рад}$ ($N_{\min} = 79$) и $\sigma_\varphi = 0.5\ \text{рад}$ ($N_{\min} = 93$).
+
+### 3. Валидация на реальных данных LIGO O2 из каталога GWOSC
+![Hilbert-Aligned Coherent Scan on LIGO O2 Data](figures/fig3_gwosc_o2_bayesian_scan.png)
+* **(a)** Амплитудно-профилированное обнаружение по 18 независимым сегментам H1+L1: нулевой уровень ложных срабатываний на чистом шуме O2 ($\max \Delta\ln B = 0.000$) и уверенное обнаружение подпороговых инжекций со случайными фазами ($\Delta\ln B(\kappa_{\mathrm{true}}) = 4495.09 \gg 5.0$).
+* **(b)** Оценка параметра $\kappa$ с помощью фазово-маргинализованного правдоподобия Бесселя при калиброванной амплитуде ($\kappa_{\mathrm{rec}} = 27.0 \times 10^{-3}\ \text{мс}^2$ при $\kappa_{\mathrm{true}} = 18.0 \times 10^{-3}\ \text{мс}^2$ в реальном нестационарном шуме O2).

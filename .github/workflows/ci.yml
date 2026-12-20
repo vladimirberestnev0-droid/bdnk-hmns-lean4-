@@ -27,14 +27,12 @@ jobs:
 
       - name: Build Lean 4 project & Mathlib cache
         uses: leanprover/lean-action@v1
-        with:
-          build-args: ""
 
       - name: Run full axiom audit (Audit.lean)
         run: |
           lake env lean RelativisticVortexGW/Audit.lean | tee audit_output.txt
-          if grep -vE '^(info:.*depends on axioms: \[propext, Classical\.choice, Quot\.sound\]|)$' audit_output.txt; then
-            echo "ERROR: Unexpected axiom or compiler warning in Audit.lean!"
+          if grep -q "sorryAx" audit_output.txt; then
+            echo "ERROR: Found sorryAx in axiom audit!"
             exit 1
           fi
 

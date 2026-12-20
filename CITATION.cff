@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "RelativisticVortexGW: Machine-Checked Lean 4 Proofs and Gravitational-Wave Pipelines for Causal Memory-Renormalized BDNK Hydrodynamics in Neutron Star Merger Remnants"
+message: "If you use this software or formalization in your research, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: Berestnev
+    given-names: Vladimir
+version: 1.0.0
+date-released: 2026-12-20
+doi: 10.5281/zenodo.25457477
+url: "https://doi.org/10.5281/zenodo.25457477"
+repository-code: "https://github.com/vladimirberestnev0-droid/bdnk-hmns-lean4-"
+license: CC-BY-4.0

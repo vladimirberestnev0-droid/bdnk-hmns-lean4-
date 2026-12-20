@@ -1,0 +1,45 @@
+import RelativisticVortexGW
+
+-- Common
+#print axioms RelativisticVortexGW.Common.conformalFactorSqQuad_ge_one
+#print axioms RelativisticVortexGW.Common.conformalFactorSqLog_ge_one
+#print axioms RelativisticVortexGW.Common.dotVec3_eq_inner_euc3
+#print axioms RelativisticVortexGW.Common.witness_conformal_profiles
+
+-- Layer 1: Causal BDNK & Kubo Renormalization
+#print axioms RelativisticVortexGW.Layer1.det_shearCharacteristicMatrix
+#print axioms RelativisticVortexGW.Layer1.conformal_shear_speed_sq_invariant
+#print axioms RelativisticVortexGW.Layer1.shear_causality_from_characteristic_roots
+#print axioms RelativisticVortexGW.Layer1.det_charMatrix4x4
+#print axioms RelativisticVortexGW.Layer1.causality_all_four_modes
+#print axioms RelativisticVortexGW.Layer1.coupled_4x4_three_subluminal_real_roots
+#print axioms RelativisticVortexGW.Layer1.boosted_discriminant_eq_and_nonneg
+#print axioms RelativisticVortexGW.Layer1.boosted_characteristic_speeds_causal
+#print axioms RelativisticVortexGW.Layer1.energy_deriv_from_is_system
+#print axioms RelativisticVortexGW.Layer1.energy_monotone_decay
+#print axioms RelativisticVortexGW.Layer1.twoScaleDynamicViscosity_quadratic_bounds
+#print axioms RelativisticVortexGW.Layer1.vorticity_renormalization_factor_derived
+#print axioms RelativisticVortexGW.Layer1.kubo_linear_term_vanishes
+
+-- Layer 2: BNS Post-Merger HMNS Spectrum
+#print axioms RelativisticVortexGW.Layer2.conformal_hmns_frequency_shift_down
+#print axioms RelativisticVortexGW.Layer2.hasDerivAt_hmnsWaveform
+#print axioms RelativisticVortexGW.Layer2.damped_harmonic_ode_satisfied
+#print axioms RelativisticVortexGW.Layer2.improper_fourier_dampedCos_tendsto
+#print axioms RelativisticVortexGW.Layer2.lorentzian_peak_suppression_of_phiSq_gt_one
+#print axioms RelativisticVortexGW.Layer2.observable_frequency_width_invariant
+#print axioms RelativisticVortexGW.Layer2.shift_broadening_coupling_law
+
+-- Layer 3: Coherent Bayesian Stacking & ET
+#print axioms RelativisticVortexGW.Layer3.coherentSNR_le_incoherentSNR
+#print axioms RelativisticVortexGW.Layer3.coherentSNR_uniform_scaling
+#print axioms RelativisticVortexGW.Layer3.coherent_beats_incoherent_power_excess
+#print axioms RelativisticVortexGW.Layer3.jointLogBayes_eq_sum
+#print axioms RelativisticVortexGW.Layer3.dephasedLogBayesIncrement_bounds
+#print axioms RelativisticVortexGW.Layer3.analyticEnvelope_phase_invariant
+#print axioms RelativisticVortexGW.Layer3.hilbert_aligned_stacking_recovers_sqrtN
+
+-- Cross-Layer Bridge
+#print axioms RelativisticVortexGW.Bridge.resonant_peak_scaling_by_phiSq
+#print axioms RelativisticVortexGW.Bridge.coherent_stacking_overcomes_damping_and_jitter
+#print axioms RelativisticVortexGW.Bridge.witness_cross_layer_recovery

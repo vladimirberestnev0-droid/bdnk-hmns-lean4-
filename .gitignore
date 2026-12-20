@@ -1,0 +1,7 @@
+/.lake
+/build
+__pycache__/
+*.pyc
+.DS_Store
+*.hdf5
+/cache

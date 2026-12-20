@@ -5,3 +5,15 @@ __pycache__/
 .DS_Store
 *.hdf5
 /cache
+
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+
+tectonic.exe
+*.zip
+
+paper_overleaf.zip
+*.zip

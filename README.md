@@ -1,6 +1,6 @@
 # RelativisticVortexGW
 
-[![RelativisticVortexGW CI](https://https://github.com)](https://https://github.com) ![Lean 4](https://shields.io) ![Axioms](https://shields.io) ![Sorry](https://shields.io)
+[![RelativisticVortexGW CI](https://github.com/actions/workflows/ci.yml/badge.svg)](https://github.com/actions) ![Lean 4](https://shields.io/Lean_4-v4.32.0--rc1-blue) ![Custom Axioms](https://shields.io/Custom_Axioms-0-brightgreen) ![Sorry](https://shields.io/sorry-0-brightgreen)
 
 Формальная верификация в **Lean 4** и численное моделирование **причинной релятивистской гидродинамики с памятью (BDNK / формула Кубо)** в применении к пост-мерджерным гравитационно-волновым сигналам от слияния нейтронных звёзд (**HMNS**) и когерентному байесовскому стекингу в детекторах третьего поколения (**Einstein Telescope**).
 

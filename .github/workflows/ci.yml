@@ -39,6 +39,8 @@ jobs:
   python-pipelines:
     name: Python Numerical & Figure Verification
     runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
